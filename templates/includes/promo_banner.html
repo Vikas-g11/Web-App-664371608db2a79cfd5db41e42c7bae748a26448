@@ -1,0 +1,108 @@
+{% comment %}
+Storefront promo banner. Drawn as markup and inline SVG rather than a flat
+image so it stays sharp, weighs nothing, and its text is real text.
+It fills whatever container it is dropped into and stacks on narrow ones.
+{% endcomment %}
+
+<style>
+    .promo-banner {
+        height: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        padding: clamp(28px, 4vw, 56px);
+        border: 1px solid #e7d9c4;
+        border-radius: 28px;
+        background: #fbf0e7;
+    }
+
+    .promo-banner__content {
+        flex: 1 1 260px;
+        min-width: 0;
+    }
+
+    .promo-banner__eyebrow {
+        margin: 0 0 18px;
+        color: #c8862f;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+    }
+
+    .promo-banner__title {
+        margin: 0 0 18px;
+        color: #133524;
+        font-size: clamp(30px, 3.4vw, 52px);
+        font-weight: 900;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+    }
+
+    .promo-banner__rooms {
+        margin: 0 0 30px;
+        color: #5c6b5e;
+        font-size: clamp(14px, 1.2vw, 17px);
+    }
+
+    .promo-banner__cta {
+        display: inline-block;
+        padding: 16px 30px;
+        border-radius: 12px;
+        background: #133524;
+        color: #fff;
+        font-weight: 800;
+        text-decoration: none;
+        transition: 0.25s ease;
+    }
+
+    .promo-banner__cta:hover {
+        background: #1c4a33;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    .promo-banner__art {
+        flex: 1 1 300px;
+        min-width: 0;
+    }
+
+    .promo-banner__art svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+</style>
+
+<div class="promo-banner">
+    <div class="promo-banner__content">
+        <p class="promo-banner__eyebrow">Treasure Chest</p>
+
+        <h2 class="promo-banner__title">Furniture that feels like home</h2>
+
+        <p class="promo-banner__rooms">Living room · Bedroom · Kitchen · Office</p>
+
+        <a href="{% url 'catalog:index' 'all' %}" class="promo-banner__cta">Explore the catalogue</a>
+    </div>
+
+    <div class="promo-banner__art">
+        <svg viewBox="0 0 660 300" role="img" aria-label="Line drawing of a sofa with a cushion">
+            <g fill="none" stroke="#133524" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M96 150V138a46 46 0 0 1 46-46h376a46 46 0 0 1 46 46v12"/>
+                <rect x="20" y="100" width="76" height="140" rx="38"/>
+                <rect x="564" y="100" width="76" height="140" rx="38"/>
+                <path d="M96 150h468"/>
+                <path d="M96 240h468"/>
+                <path d="M330 162v66"/>
+                <path d="M126 240l-16 38"/>
+                <path d="M534 240l16 38"/>
+            </g>
+
+            <path d="M14 280h632" fill="none" stroke="#dccdb6" stroke-width="6" stroke-linecap="round"/>
+
+            <rect x="168" y="60" width="90" height="90" rx="26" fill="#8cc152" transform="rotate(-8 213 105)"/>
+        </svg>
+    </div>
+</div>

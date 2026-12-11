@@ -1,0 +1,407 @@
+{% load static %}
+
+<style>
+    .mini-cart-wrapper {
+        padding: 6px 4px 0;
+    }
+
+    .mini-cart-items {
+        max-height: 420px;
+        overflow-y: auto;
+        padding-right: 6px;
+        margin-bottom: 22px;
+    }
+
+    .mini-cart-items::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .mini-cart-items::-webkit-scrollbar-thumb {
+        background: #d0d5dd;
+        border-radius: 999px;
+    }
+
+    .mini-cart-card {
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        padding: 14px;
+        margin-bottom: 14px;
+        border-radius: 20px;
+        background: #fff;
+        border: 1px solid rgba(31, 41, 55, 0.08);
+        box-shadow: 0 12px 30px rgba(31, 41, 55, 0.07);
+        transition: 0.22s ease;
+    }
+
+    .mini-cart-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(31, 41, 55, 0.11);
+    }
+
+    .mini-cart-image {
+        width: 82px;
+        height: 82px;
+        overflow: hidden;
+        border-radius: 16px;
+        background: #f3f4f6;
+    }
+
+    .mini-cart-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .mini-cart-info {
+        min-width: 0;
+    }
+
+    .mini-cart-title {
+        display: block;
+        margin-bottom: 8px;
+        color: #1f2937;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.35;
+    }
+
+    .mini-cart-title:hover {
+        color: #8cab4f;
+    }
+
+    .mini-cart-price {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #f5ead7;
+        color: #8a5c00;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .mini-cart-quantity {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .mini-cart-quantity .input-group {
+        width: 112px;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .mini-cart-quantity .btn {
+        width: 34px;
+        padding: 0;
+        border-color: #d0d5dd;
+        background: #fff;
+        color: #1f2937;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .mini-cart-quantity .btn:hover {
+        background: #252a32;
+        border-color: #252a32;
+        color: #fff;
+    }
+
+    .mini-cart-quantity .number {
+        min-width: 42px;
+        height: 36px;
+        border-color: #d0d5dd;
+        color: #1f2937;
+        background: #fff;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .mini-cart-remove-wrap {
+        align-self: start;
+    }
+
+    .mini-remove-btn {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        color: #b42318;
+        background: #fff1f0;
+        border: 1px solid #ffd5d2;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .mini-remove-btn:hover {
+        color: #fff;
+        background: #d92d20;
+        border-color: #d92d20;
+    }
+
+    .mini-cart-summary {
+        padding: 20px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #252a32, #343b46);
+        color: #fff;
+        box-shadow: 0 20px 45px rgba(24, 28, 33, 0.18);
+    }
+
+    .mini-cart-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .mini-cart-total span {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 15px;
+        font-weight: 650;
+    }
+
+    .mini-cart-total strong {
+        color: #fff;
+        font-size: 24px;
+        font-weight: 850;
+    }
+
+    .mini-cart-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .mini-cart-view-btn,
+    .mini-cart-order-btn {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border-radius: 15px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 850;
+        transition: 0.22s ease;
+    }
+
+    .mini-cart-view-btn {
+        color: #252a32;
+        background: #fff;
+    }
+
+    .mini-cart-view-btn:hover {
+        color: #252a32;
+        background: #f5ead7;
+        transform: translateY(-2px);
+    }
+
+    .mini-cart-order-btn {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .mini-cart-order-btn:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.16);
+        transform: translateY(-2px);
+    }
+
+    .mini-cart-empty {
+        min-height: 365px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .mini-cart-empty-content {
+        max-width: 340px;
+    }
+
+    .mini-cart-empty-icon {
+        width: 86px;
+        height: 86px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 22px;
+        border-radius: 26px;
+        background: #f5ead7;
+        color: #9a6700;
+        font-size: 38px;
+    }
+
+    .mini-cart-empty h4 {
+        margin-bottom: 12px;
+        color: #1f2937;
+        font-size: 26px;
+        font-weight: 850;
+    }
+
+    .mini-cart-empty p {
+        margin-bottom: 24px;
+        color: #667085;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .mini-empty-btn {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 20px;
+        border-radius: 15px;
+        background: #252a32;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 800;
+        transition: 0.22s ease;
+    }
+
+    .mini-empty-btn:hover {
+        color: #fff;
+        background: #111827;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 576px) {
+        .mini-cart-card {
+            grid-template-columns: 70px minmax(0, 1fr);
+        }
+
+        .mini-cart-image {
+            width: 70px;
+            height: 70px;
+        }
+
+        .mini-cart-remove-wrap {
+            grid-column: 2;
+            justify-self: end;
+            margin-top: -8px;
+        }
+    }
+</style>
+
+{% if carts %}
+
+<div class="mini-cart-wrapper">
+
+    <div class="mini-cart-items">
+        {% for cart_item in carts %}
+        <article class="mini-cart-card">
+
+            <a href="{{ cart_item.product.get_absolute_url }}" class="mini-cart-image">
+                <img src="{{ cart_item.product.image.url }}" alt="{{ cart_item.product.name }}">
+            </a>
+
+            <div class="mini-cart-info">
+                <a href="{{ cart_item.product.get_absolute_url }}" class="mini-cart-title">
+                    {{ cart_item.product.name }}
+                </a>
+
+                <div class="mini-cart-price">
+                    <i class="fas fa-tag"></i>
+                    {{ cart_item.products_price }} $
+                </div>
+
+                <div class="mini-cart-quantity">
+                    <div class="input-group">
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary decrement"
+                            data-cart-id="{{ cart_item.id }}"
+                            data-cart-change-url="{% url 'cart:cart_change' %}">
+                            −
+                        </button>
+
+                        <input
+                            type="text"
+                            class="form-control text-center number"
+                            value="{{ cart_item.quantity }}"
+                            readonly>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary increment"
+                            data-cart-id="{{ cart_item.id }}"
+                            data-cart-change-url="{% url 'cart:cart_change' %}">
+                            +
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini-cart-remove-wrap">
+                <a
+                    href="{% url 'cart:cart_remove' %}"
+                    class="remove-from-cart mini-remove-btn"
+                    data-cart-id="{{ cart_item.id }}"
+                    aria-label="Remove product">
+                    <i class="fas fa-times"></i>
+                </a>
+            </div>
+
+        </article>
+        {% endfor %}
+    </div>
+
+    <div class="mini-cart-summary">
+        <div class="mini-cart-total">
+            <span>Total amount</span>
+            <strong>{{ carts.total_price }} $</strong>
+        </div>
+
+        <div class="mini-cart-buttons">
+            <a href="{% url 'user:users_cart' %}" class="mini-cart-view-btn">
+                <i class="fas fa-shopping-basket"></i>
+                View full cart
+            </a>
+
+            {% if not order %}
+            <a href="{% url 'orders:create_order' %}" class="mini-cart-order-btn">
+                <i class="fas fa-lock"></i>
+                Proceed to checkout
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="mini-cart-empty">
+    <div class="mini-cart-empty-content">
+        <div class="mini-cart-empty-icon">
+            <i class="fas fa-shopping-basket"></i>
+        </div>
+
+        <h4>Your basket is empty</h4>
+
+        <p>
+            Add furniture or décor from the catalog and your selected items will appear here.
+        </p>
+
+        <a href="{% url 'catalog:index' 'all' %}" class="mini-empty-btn">
+            <i class="fas fa-store"></i>
+            Browse products
+        </a>
+    </div>
+</div>
+
+{% endif %}

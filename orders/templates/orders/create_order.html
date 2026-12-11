@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% load static %}
+{% load carts_tags %}
+
+{% block css %}
+<style>
+    .checkout-page {
+        background: #f8f9fa;
+        min-height: 80vh;
+        padding: 48px 0 80px;
+    }
+
+    .checkout-hero {
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .checkout-hero h1 {
+        margin-bottom: 10px;
+        color: #1f2937;
+        font-size: clamp(30px, 4vw, 42px);
+        font-weight: 850;
+    }
+
+    .checkout-hero p {
+        margin: 0;
+        color: #667085;
+        font-size: 16px;
+    }
+
+    .checkout-section {
+        margin-bottom: 28px;
+    }
+
+    .checkout-section-title {
+        margin-bottom: 18px;
+        color: #1f2937;
+        font-size: 22px;
+        font-weight: 850;
+    }
+
+    .checkout-card {
+        padding: 34px;
+        border-radius: 30px;
+        background: #fff;
+        border: 1px solid rgba(31, 41, 55, 0.08);
+        box-shadow: 0 22px 60px rgba(31, 41, 55, 0.08);
+    }
+
+    .checkout-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .checkout-field.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .checkout-field label {
+        display: block;
+        margin-bottom: 9px;
+        color: #344054;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .checkout-card input[type="text"],
+    .checkout-card textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #d0d5dd;
+        border-radius: 16px;
+        background: #fff;
+        color: #1f2937;
+        font-size: 16px;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    .checkout-card input[type="text"] {
+        min-height: 54px;
+    }
+
+    .checkout-card textarea {
+        resize: vertical;
+    }
+
+    .checkout-card input:focus,
+    .checkout-card textarea:focus {
+        border-color: #8cab4f;
+        box-shadow: 0 0 0 4px rgba(140, 171, 79, 0.15);
+    }
+
+    .checkout-error {
+        margin-top: 8px;
+        color: #b42318;
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    .choice-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .choice-chip {
+        position: relative;
+    }
+
+    .choice-chip input {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+    }
+
+    .choice-chip span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 20px;
+        border-radius: 14px;
+        border: 1px solid #d0d5dd;
+        color: #344054;
+        font-size: 15px;
+        font-weight: 700;
+        transition: 0.2s ease;
+    }
+
+    .choice-chip input:checked + span {
+        border-color: #252a32;
+        background: #252a32;
+        color: #fff;
+    }
+
+    .choice-chip:hover span {
+        border-color: #8cab4f;
+    }
+
+    .checkout-submit-btn {
+        min-height: 56px;
+        width: 100%;
+        margin-top: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: none;
+        border-radius: 17px;
+        background: #252a32;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 850;
+        transition: 0.25s ease;
+    }
+
+    .checkout-submit-btn:hover {
+        background: #111827;
+        transform: translateY(-2px);
+        color: #fff;
+    }
+
+    @media (max-width: 767px) {
+        .checkout-form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .checkout-card {
+            padding: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="checkout-page">
+    <div class="container">
+
+        <div class="checkout-hero">
+            <h1>Checkout</h1>
+            <p>Review your items and fill in your delivery and payment details</p>
+        </div>
+
+        <div class="checkout-section">
+            <h3 class="checkout-section-title">Selected items</h3>
+            {% user_carts request as carts %}
+            <div id="cart-items-container-page">
+                {% include "carts/includes/included_cart_page.html" %}
+            </div>
+        </div>
+
+        <div class="checkout-section">
+            <h3 class="checkout-section-title">Order details</h3>
+            <div class="checkout-card">
+                <form action="{% url "orders:create_order" %}" method="post" id="create_order_form">
+                    {% csrf_token %}
+                    <div class="checkout-form-grid">
+                        <div class="checkout-field">
+                            <label for="id_first_name">First name*</label>
+                            <input type="text" id="id_first_name"
+                                value="{% if form.first_name.value %}{{ form.first_name.value }}{% endif %}"
+                                name="first_name" required>
+                            {% if form.first_name.errors %}
+                                <div class="checkout-error">{{ form.first_name.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="checkout-field">
+                            <label for="id_last_name">Last name*</label>
+                            <input type="text" id="id_last_name" name="last_name"
+                                value="{% if form.last_name.value %}{{ form.last_name.value }}{% endif %}"
+                                required>
+                            {% if form.last_name.errors %}
+                                <div class="checkout-error">{{ form.last_name.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="checkout-field full-width">
+                            <label for="id_phone_number">Phone number*</label>
+                            <input type="text" id="id_phone_number" name="phone_number"
+                                value="{% if form.phone_number.value %}{{ form.phone_number.value }}{% endif %}"
+                                placeholder="(000) 000-0000"
+                                required>
+                            {% if form.phone_number.errors %}
+                                <div class="checkout-error">{{ form.phone_number.errors }}</div>
+                            {% endif %}
+                            <div class="checkout-error" style="display: none" id="phone_number_error">Invalid phone number format</div>
+                        </div>
+
+                        <div class="checkout-field full-width">
+                            <label>Delivery method</label>
+                            <div class="choice-group">
+                                <label class="choice-chip">
+                                    <input type="radio" name="requires_delivery" id="id_requires_delivery" value="1" checked>
+                                    <span>Delivery needed</span>
+                                </label>
+                                <label class="choice-chip">
+                                    <input type="radio" name="requires_delivery" id="id_requires_delivery_pickup" value="0">
+                                    <span>Pickup</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="checkout-field full-width" id="deliveryAddressField">
+                            <label for="id_delivery_address">Delivery address*</label>
+                            <textarea id="id_delivery_address"
+                                name="delivery_address" rows="2">{% if form.delivery_address.value %}{{ form.delivery_address.value }}{% endif %}</textarea>
+                            {% if form.delivery_address.errors %}
+                                <div class="checkout-error">{{ form.delivery_address.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="checkout-field full-width">
+                            <label>Payment method</label>
+                            <div class="choice-group">
+                                <label class="choice-chip">
+                                    <input type="radio" name="payment_on_get" id="id_payment_on_get" value="0" checked>
+                                    <span>Pay online by card</span>
+                                </label>
+                                <label class="choice-chip">
+                                    <input type="radio" name="payment_on_get" id="id_payment_on_get_cash" value="1">
+                                    <span>Cash/card on delivery</span>
+                                </label>
+                            </div>
+                            {% if form.payment_on_get.errors %}
+                                <div class="checkout-error">{{ form.payment_on_get.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="checkout-submit-btn">Place order</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

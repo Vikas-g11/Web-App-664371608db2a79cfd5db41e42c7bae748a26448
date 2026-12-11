@@ -1,0 +1,39 @@
+services:
+  web:
+    build: .
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./staticfiles:/app/staticfiles
+      - ./media:/app/media
+    depends_on:
+      - db
+    networks:
+      - default
+      - public
+
+  db:
+    image: postgres:16-alpine
+    restart: always
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    command: postgres -c shared_buffers=128MB -c max_connections=20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # deliberately NOT on the `public` network - only `web` needs to be
+    # reachable from the shared voice-agent nginx, db must stay private.
+
+volumes:
+  pgdata:
+
+networks:
+  default:
+    name: shop_default
+  public:
+    name: voice-agent_default
+    external: true

@@ -1,0 +1,170 @@
+[
+  {
+    "model": "goods.product",
+    "pk": 1,
+    "fields": {
+      "name": "Tea table with three chairs",
+      "slug": "tea-table-with-three-chairs",
+      "description": "A designer coffee table with three matching chairs for the living room.",
+      "image": "set_of_tea_table_and_three_chairs.jpg",
+      "price": "150.00",
+      "discount": "0.00",
+      "quantity": 10,
+      "category": 5
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 2,
+    "fields": {
+      "name": "Tea table with two chairs",
+      "slug": "tea-table-with-two-chairs",
+      "description": "A minimalist set of one table and two chairs.",
+      "image": "",
+      "price": "93.00",
+      "discount": "0.00",
+      "quantity": 10,
+      "category": 5
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 3,
+    "fields": {
+      "name": "Double bed",
+      "slug": "double-bed",
+      "description": "A double bed with a headboard and a genuinely orthopaedic base.",
+      "image": "",
+      "price": "670.00",
+      "discount": "0.00",
+      "quantity": 10,
+      "category": 6
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 4,
+    "fields": {
+      "name": "Kitchen table with sink",
+      "slug": "kitchen-table-with-sink",
+      "description": "A kitchen dining table with a built-in sink and matching chairs.",
+      "image": "",
+      "price": "365.00",
+      "discount": "0.00",
+      "quantity": 10,
+      "category": 5
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 5,
+    "fields": {
+      "name": "Kitchen table with built-in hob",
+      "slug": "kitchen-table-with-built-in-hob",
+      "description": "A kitchen table with a built-in hob and sink, plenty of shelves, and a clean look.",
+      "image": "",
+      "price": "430.00",
+      "discount": "0.00",
+      "quantity": 10,
+      "category": 5
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 6,
+    "fields": {
+      "name": "Corner sofa for the living room",
+      "slug": "corner-sofa-for-the-living-room",
+      "description": "A corner sofa that folds out into a double bed - ideal for a living room and for guests.",
+      "image": "",
+      "price": "610.00",
+      "discount": "0.00",
+      "quantity": 11,
+      "category": 7
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 7,
+    "fields": {
+      "name": "Bedside table",
+      "slug": "bedside-table",
+      "description": "A bedside table with two pull-out drawers (the plant is not included).",
+      "image": "",
+      "price": "55.00",
+      "discount": "0.00",
+      "quantity": 10,
+      "category": 6
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 8,
+    "fields": {
+      "name": "Classic sofa",
+      "slug": "classic-sofa",
+      "description": "A plain, comfortable sofa - nothing flashy, just a good place to sit.",
+      "image": "",
+      "price": "190.00",
+      "discount": "0.00",
+      "quantity": 11,
+      "category": 7
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 9,
+    "fields": {
+      "name": "Office chair",
+      "slug": "office-chair",
+      "description": "A supportive office chair for long days at the desk.",
+      "image": "",
+      "price": "30.00",
+      "discount": "0.00",
+      "quantity": 20,
+      "category": 8
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 10,
+    "fields": {
+      "name": "House plant",
+      "slug": "house-plant",
+      "description": "A house plant that brings freshness and calm to any interior.",
+      "image": "",
+      "price": "10.00",
+      "discount": "0.00",
+      "quantity": 30,
+      "category": 10
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 11,
+    "fields": {
+      "name": "Decorative flower",
+      "slug": "decorative-flower",
+      "description": "A designer flower (possibly artificial) for decorating an interior.",
+      "image": "",
+      "price": "15.00",
+      "discount": "0.00",
+      "quantity": 10,
+      "category": 10
+    }
+  },
+  {
+    "model": "goods.product",
+    "pk": 12,
+    "fields": {
+      "name": "Compact bedside table",
+      "slug": "compact-bedside-table",
+      "description": "An unusual-looking little table that works well next to a bed.",
+      "image": "",
+      "price": "25.00",
+      "discount": "0.00",
+      "quantity": 9,
+      "category": 9
+    }
+  }
+]

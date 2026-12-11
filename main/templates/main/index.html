@@ -1,0 +1,1024 @@
+{% extends "base.html" %}
+{% load static %}
+{% load goods_tags %}
+
+{% block css %}
+<style>
+    .home-page {
+        background: #f8f9fa;
+        overflow: hidden;
+    }
+
+    /* HERO */
+
+    .home-hero {
+        position: relative;
+        min-height: 690px;
+        display: flex;
+        align-items: center;
+        color: #fff;
+        background:
+            linear-gradient(90deg, rgba(20, 24, 29, 0.93), rgba(20, 24, 29, 0.62)),
+            url("{% static 'deps/images/bg-image.jpg' %}") center/cover no-repeat;
+        border-radius: 0 0 42px 42px;
+        overflow: hidden;
+    }
+
+    .home-hero::after {
+        content: "";
+        position: absolute;
+        right: -120px;
+        bottom: -160px;
+        width: 460px;
+        height: 460px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        pointer-events: none;
+    }
+
+    .home-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 820px;
+        padding: 100px 0;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 17px;
+        margin-bottom: 24px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(10px);
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+    }
+
+    .home-hero h1 {
+        margin-bottom: 24px;
+        font-size: clamp(44px, 6vw, 78px);
+        line-height: 1.03;
+        font-weight: 950;
+        letter-spacing: -0.04em;
+    }
+
+    .home-hero p {
+        max-width: 720px;
+        margin-bottom: 38px;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 19px;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .hero-primary-btn,
+    .hero-secondary-btn {
+        min-height: 58px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        padding: 15px 28px;
+        border-radius: 18px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 900;
+        transition: 0.25s ease;
+    }
+
+    .hero-primary-btn {
+        color: #252a32;
+        background: #fff;
+    }
+
+    .hero-primary-btn:hover {
+        color: #252a32;
+        background: #f5ead7;
+        transform: translateY(-3px);
+        box-shadow: 0 20px 38px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-secondary-btn {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        backdrop-filter: blur(8px);
+    }
+
+    .hero-secondary-btn:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+    }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        max-width: 820px;
+        margin-top: 56px;
+    }
+
+    .hero-stat {
+        padding: 20px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(10px);
+    }
+
+    .hero-stat strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #fff;
+        font-size: 30px;
+        line-height: 1;
+        font-weight: 950;
+    }
+
+    .hero-stat span {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 14px;
+        line-height: 1.55;
+        font-weight: 650;
+    }
+
+    /* GENERAL */
+
+    .home-section {
+        margin-top: 96px;
+    }
+
+    .section-head {
+        max-width: 760px;
+        margin-bottom: 42px;
+    }
+
+    .section-head.centered {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        color: #9a6700;
+        font-size: 14px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .section-title {
+        margin-bottom: 16px;
+        color: #1f2937;
+        font-size: clamp(32px, 4vw, 52px);
+        line-height: 1.12;
+        font-weight: 950;
+        letter-spacing: -0.03em;
+    }
+
+    .section-text {
+        margin: 0;
+        color: #667085;
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    /* CATEGORY CARDS */
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .category-card {
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px;
+        border-radius: 30px;
+        background: #fff;
+        border: 1px solid rgba(31, 41, 55, 0.08);
+        box-shadow: 0 22px 55px rgba(31, 41, 55, 0.08);
+        text-decoration: none;
+        transition: 0.28s ease;
+    }
+
+    .category-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 30px 68px rgba(31, 41, 55, 0.13);
+    }
+
+    .category-icon {
+        width: 68px;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 22px;
+        background: #f5ead7;
+        color: #9a6700;
+        font-size: 28px;
+    }
+
+    .category-card h3 {
+        margin: 28px 0 12px;
+        color: #1f2937;
+        font-size: 25px;
+        font-weight: 900;
+        line-height: 1.25;
+    }
+
+    .category-card p {
+        margin: 0 0 22px;
+        color: #667085;
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .category-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #252a32;
+        font-size: 15px;
+        font-weight: 900;
+    }
+
+    .category-card:hover .category-link {
+        color: #8cab4f;
+    }
+
+    /* SPLIT SHOWCASE */
+
+    .showcase-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(420px, 0.95fr);
+        gap: 34px;
+        align-items: stretch;
+    }
+
+    .showcase-image {
+        min-height: 600px;
+        overflow: hidden;
+        border-radius: 28px;
+        box-shadow: 0 30px 75px rgba(31, 41, 55, 0.16);
+    }
+
+    .showcase-content {
+        padding: 46px;
+        border-radius: 38px;
+        color: #fff;
+        background: linear-gradient(145deg, #252a32, #3b4350);
+        box-shadow: 0 28px 70px rgba(24, 28, 33, 0.2);
+    }
+
+    .showcase-content h2 {
+        margin-bottom: 18px;
+        font-size: clamp(32px, 4vw, 48px);
+        line-height: 1.12;
+        font-weight: 950;
+        letter-spacing: -0.03em;
+    }
+
+    .showcase-content > p {
+        margin-bottom: 32px;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 17px;
+        line-height: 1.85;
+    }
+
+    .feature-list {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+        margin-bottom: 34px;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .feature-icon {
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        font-size: 18px;
+    }
+
+    .feature-item h3 {
+        margin: 0 0 5px;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 900;
+    }
+
+    .feature-item p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .showcase-btn {
+        min-height: 58px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 15px 27px;
+        border-radius: 18px;
+        background: #fff;
+        color: #252a32;
+        text-decoration: none;
+        font-weight: 900;
+        transition: 0.25s ease;
+    }
+
+    .showcase-btn:hover {
+        color: #252a32;
+        background: #f5ead7;
+        transform: translateY(-3px);
+    }
+
+    /* PRODUCT MOOD CARDS */
+
+    .mood-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .mood-card {
+        position: relative;
+        min-height: 430px;
+        overflow: hidden;
+        border-radius: 32px;
+        box-shadow: 0 24px 62px rgba(31, 41, 55, 0.13);
+    }
+
+    .mood-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.4s ease;
+    }
+
+    .mood-card:hover img {
+        transform: scale(1.05);
+    }
+
+    .mood-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 30px;
+        background: linear-gradient(180deg, rgba(17, 24, 39, 0.08), rgba(17, 24, 39, 0.9));
+        color: #fff;
+    }
+
+    .mood-overlay span {
+        display: inline-flex;
+        width: fit-content;
+        margin-bottom: 14px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        font-size: 13px;
+        font-weight: 850;
+        backdrop-filter: blur(8px);
+    }
+
+    .mood-overlay h3 {
+        margin-bottom: 10px;
+        font-size: 28px;
+        line-height: 1.18;
+        font-weight: 950;
+    }
+
+    .mood-overlay p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* BENEFITS */
+
+    .benefits-panel {
+        padding: 44px;
+        border-radius: 38px;
+        background: #fff;
+        border: 1px solid rgba(31, 41, 55, 0.08);
+        box-shadow: 0 24px 65px rgba(31, 41, 55, 0.08);
+    }
+
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .benefit-card {
+        padding: 26px;
+        border-radius: 26px;
+        background: #fafafa;
+        border: 1px solid rgba(31, 41, 55, 0.07);
+        transition: 0.25s ease;
+    }
+
+    .benefit-card:hover {
+        transform: translateY(-5px);
+        background: #fff;
+        box-shadow: 0 18px 44px rgba(31, 41, 55, 0.08);
+    }
+
+    .benefit-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        border-radius: 19px;
+        background: #f5ead7;
+        color: #9a6700;
+        font-size: 24px;
+    }
+
+    .benefit-card h3 {
+        margin-bottom: 10px;
+        color: #1f2937;
+        font-size: 20px;
+        line-height: 1.3;
+        font-weight: 900;
+    }
+
+    .benefit-card p {
+        margin: 0;
+        color: #667085;
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    /* FINAL CTA */
+
+    .home-cta {
+        margin: 96px 0 88px;
+        padding: 62px 44px;
+        border-radius: 40px;
+        text-align: center;
+        color: #fff;
+        background:
+            linear-gradient(135deg, rgba(24, 28, 33, 0.95), rgba(58, 47, 33, 0.9)),
+            url("{% static 'deps/images/bg-image.jpg' %}") center/cover no-repeat;
+        box-shadow: 0 30px 78px rgba(24, 28, 33, 0.22);
+    }
+
+    .home-cta h2 {
+        max-width: 860px;
+        margin: 0 auto 18px;
+        font-size: clamp(34px, 4vw, 54px);
+        line-height: 1.12;
+        font-weight: 950;
+        letter-spacing: -0.03em;
+    }
+
+    .home-cta p {
+        max-width: 760px;
+        margin: 0 auto 34px;
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    .home-cta-btn {
+        min-height: 60px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        padding: 16px 30px;
+        border-radius: 19px;
+        background: #fff;
+        color: #252a32;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 950;
+        transition: 0.25s ease;
+    }
+
+    .home-cta-btn:hover {
+        color: #252a32;
+        background: #f5ead7;
+        transform: translateY(-3px);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1199px) {
+        .categories-grid,
+        .mood-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .showcase-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .showcase-image {
+            min-height: 480px;
+        }
+
+        .benefits-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 767px) {
+        .home-hero {
+            min-height: auto;
+            border-radius: 0 0 28px 28px;
+        }
+
+        .home-hero-content {
+            padding: 66px 0 72px;
+        }
+
+        .home-hero p {
+            font-size: 17px;
+        }
+
+        .hero-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .hero-primary-btn,
+        .hero-secondary-btn {
+            width: 100%;
+        }
+
+        .hero-stats {
+            grid-template-columns: 1fr;
+            margin-top: 38px;
+        }
+
+        .home-section {
+            margin-top: 72px;
+        }
+
+        .categories-grid,
+        .mood-grid,
+        .benefits-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .category-card,
+        .benefits-panel,
+        .showcase-content {
+            padding: 24px;
+            border-radius: 26px;
+        }
+
+        .showcase-image {
+            min-height: 360px;
+            border-radius: 26px;
+        }
+
+        .mood-card {
+            min-height: 360px;
+            border-radius: 26px;
+        }
+
+        .home-cta {
+            margin: 72px 0 70px;
+            padding: 40px 24px;
+            border-radius: 28px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="home-page">
+
+    <!-- Hero -->
+    <section class="home-hero">
+        <div class="container">
+            <div class="home-hero-content">
+
+                <div class="hero-badge">
+                    <i class="fas fa-couch"></i>
+                    Furniture & home décor
+                </div>
+
+                <h1>
+                    Create a home that feels truly yours
+                </h1>
+
+                <p>
+                    Discover carefully selected furniture and interior pieces for your bedroom,
+                    living room, kitchen, and workspace. Treasure Chest makes home shopping
+                    simple, modern, and enjoyable.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{% url 'catalog:index' 'all' %}" class="hero-primary-btn">
+                        <i class="fas fa-store"></i>
+                        Explore catalogue
+                    </a>
+
+                    <a href="{% url 'main:about' %}" class="hero-secondary-btn">
+                        <i class="fas fa-arrow-right"></i>
+                        Learn more about us
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>Modern</strong>
+                        <span>Clean shopping experience across every page</span>
+                    </div>
+
+                    <div class="hero-stat">
+                        <strong>Easy</strong>
+                        <span>Search, cart, checkout, and profile in one flow</span>
+                    </div>
+
+                    <div class="hero-stat">
+                        <strong>Curated</strong>
+                        <span>Furniture and décor selected for everyday comfort</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- Categories -->
+        <section class="home-section">
+            <div class="section-head centered">
+                <div class="section-label">
+                    <i class="fas fa-th-large"></i>
+                    Popular categories
+                </div>
+
+                <h2 class="section-title">
+                    Browse by room and find the right pieces faster
+                </h2>
+
+                <p class="section-text">
+                    Start with a category, compare products, and build an interior that works
+                    for your space and your style.
+                </p>
+            </div>
+
+            {% tag_categories as categories %}
+
+            <div class="categories-grid">
+                {% for category in categories|slice:":6" %}
+                    <a href="{% url 'catalog:index' category.slug %}" class="category-card">
+                        <div>
+                            <div class="category-icon">
+                                {% if forloop.counter == 1 %}
+                                    <i class="fas fa-bed"></i>
+                                {% elif forloop.counter == 2 %}
+                                    <i class="fas fa-couch"></i>
+                                {% elif forloop.counter == 3 %}
+                                    <i class="fas fa-utensils"></i>
+                                {% elif forloop.counter == 4 %}
+                                    <i class="fas fa-chair"></i>
+                                {% elif forloop.counter == 5 %}
+                                    <i class="fas fa-spa"></i>
+                                {% else %}
+                                    <i class="fas fa-home"></i>
+                                {% endif %}
+                            </div>
+
+                            <h3>{{ category.name }}</h3>
+
+                            <p>
+                                Explore stylish products in this collection and choose items
+                                that match your home.
+                            </p>
+                        </div>
+
+                        <span class="category-link">
+                            View collection
+                            <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Showcase -->
+        <section class="home-section">
+            <div class="showcase-grid">
+
+                <div class="showcase-image">
+                    {% include "includes/promo_banner.html" %}
+                </div>
+
+                <div class="showcase-content">
+                    <div class="section-label" style="color: #f4d08d;">
+                        <i class="fas fa-star"></i>
+                        Designed for comfort
+                    </div>
+
+                    <h2>
+                        A furniture store that feels clear, premium, and easy to use
+                    </h2>
+
+                    <p>
+                        Treasure Chest is built to help customers move smoothly from discovery
+                        to checkout. Every part of the store — catalogue, basket, profile,
+                        and order flow — is designed around a simple shopping experience.
+                    </p>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div>
+                                <h3>Convenient product discovery</h3>
+                                <p>Search and category navigation make browsing faster.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shopping-basket"></i>
+                            </div>
+                            <div>
+                                <h3>Smart shopping basket</h3>
+                                <p>Quick cart preview and a dedicated full cart page.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div>
+                                <h3>Personal account experience</h3>
+                                <p>Manage profile data and review order history easily.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'catalog:index' 'all' %}" class="showcase-btn">
+                        <i class="fas fa-arrow-right"></i>
+                        Start browsing
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Visual mood blocks -->
+        <section class="home-section">
+            <div class="section-head">
+                <div class="section-label">
+                    <i class="fas fa-layer-group"></i>
+                    Interior inspiration
+                </div>
+
+                <h2 class="section-title">
+                    Pieces that help every room feel complete
+                </h2>
+
+                <p class="section-text">
+                    From statement furniture to smaller decorative details, build an atmosphere
+                    that feels consistent, warm, and practical.
+                </p>
+            </div>
+
+            <div class="mood-grid">
+                <div class="mood-card">
+                    <img src="{% static 'deps/images/goods/double bed.jpg' %}" alt="Bedroom furniture">
+                    <div class="mood-overlay">
+                        <span>Bedroom</span>
+                        <h3>Restful and refined spaces</h3>
+                        <p>Create a calm bedroom with furniture that balances comfort and style.</p>
+                    </div>
+                </div>
+
+                <div class="mood-card">
+                    <img src="{% static 'deps/images/goods/sofa.jpg' %}" alt="Living room sofa">
+                    <div class="mood-overlay">
+                        <span>Living room</span>
+                        <h3>Comfort for everyday life</h3>
+                        <p>Choose seating and décor that make your home more welcoming.</p>
+                    </div>
+                </div>
+
+                <div class="mood-card">
+                    <img src="{% static 'deps/images/goods/kitchen table.jpg' %}" alt="Kitchen table">
+                    <div class="mood-overlay">
+                        <span>Dining</span>
+                        <h3>Beautiful functional details</h3>
+                        <p>Find tables and pieces that support daily routines and shared moments.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="home-section">
+            <div class="section-head centered">
+                <div class="section-label">
+                    <i class="fas fa-check-circle"></i>
+                    Why Treasure Chest
+                </div>
+
+                <h2 class="section-title">
+                    Built around a smooth customer journey
+                </h2>
+
+                <p class="section-text">
+                    Every main page of the store works together to make browsing, purchasing,
+                    and account management feel simple.
+                </p>
+            </div>
+
+            <div class="benefits-panel">
+                <div class="benefits-grid">
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <h3>Clear catalogue</h3>
+                        <p>
+                            Products are organised by category so customers can browse more efficiently.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-cart-plus"></i>
+                        </div>
+                        <h3>Flexible basket</h3>
+                        <p>
+                            A mini cart and a full basket page support a convenient shopping flow.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Account tools</h3>
+                        <p>
+                            Login, registration, password reset, and profile management are ready.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h3>Checkout journey</h3>
+                        <p>
+                            Customers can move from selected items to order creation in a clear sequence.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="home-cta">
+            <h2>
+                Find your next favourite piece for the home
+            </h2>
+
+            <p>
+                Explore the full Treasure Chest catalogue and discover furniture and décor
+                designed to make your space feel more personal.
+            </p>
+
+            <a href="{% url 'catalog:index' 'all' %}" class="home-cta-btn">
+                <i class="fas fa-store"></i>
+                Browse all products
+            </a>
+        </section>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block footer %}
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-main">
+
+            <div class="footer-column">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">How to place an order</a></li>
+                    <li><a href="{% url 'main:delivery' %}">Delivery and payment</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Privacy and data protection</a></li>
+                    <li><a href="#">Terms and conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Loyalty program</h4>
+                <ul>
+                    <li><a href="#">Treasure Chest rewards</a></li>
+                    <li><a href="#">Gift cards</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="{% url 'main:about' %}">About us</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                    <li><a href="{% url 'main:contact' %}">Contact details</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Catalog</h4>
+                <ul>
+                    <li><a href="#">Living room furniture</a></li>
+                    <li><a href="#">Bedroom furniture</a></li>
+                    <li><a href="#">Tables and chairs</a></li>
+                    <li><a href="#">Home décor</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <a href="#" class="footer-subscribe-btn">
+                    <span>Subscribe to updates</span>
+                    <i class="fas fa-paper-plane"></i>
+                </a>
+
+                <div class="footer-contacts">
+                    <p><i class="fas fa-phone-alt"></i> +353 857839331</p>
+                    <p><i class="fas fa-envelope"></i> info@treasurechest.ie</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+
+        <div class="footer-legal">
+            <p>2026 © Treasure Chest. All rights reserved.</p>
+            <p>
+                The information on this website is presented for demonstration purposes.
+                Final product details are confirmed during checkout.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<a href="#" id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</a>
+{% endblock %}
